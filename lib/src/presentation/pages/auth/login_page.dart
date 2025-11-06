@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design/design_tokens.dart';
+import '../../../config/app_config.dart';
 import '../../providers/auth_provider.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
@@ -323,23 +324,41 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                       ),
                               ),
                             ),
-                            const SizedBox(height: 16),
-                            // Forgot Password link
-                            Center(
-                              child: TextButton(
-                                onPressed: () {
-                                  context.push('/forgot-password');
-                                },
-                                child: const Text(
-                                  '¿Olvidaste tu contraseña?',
-                                  style: TextStyle(
-                                    color: DesignTokens.surfaceColor,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
+                      // Indicador de modo desarrollo (solo si está en mock mode)
+                      if (AppConfig.useMockMode)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 16),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: DesignTokens.surfaceColor.withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: DesignTokens.surfaceColor.withValues(alpha: 0.3),
+                                width: 1,
                               ),
                             ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.developer_mode,
+                                  size: 16,
+                                  color: DesignTokens.surfaceColor.withValues(alpha: 0.8),
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  'Modo Desarrollo - Sin API',
+                                  style: TextStyle(
+                                    color: DesignTokens.surfaceColor.withValues(alpha: 0.8),
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                           ],
                         ),
                       ),

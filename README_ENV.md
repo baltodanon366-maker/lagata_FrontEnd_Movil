@@ -27,6 +27,10 @@ PAGE_SIZE=20
 
 # Configuración de Cache (días)
 CACHE_EXPIRATION_DAYS=7
+
+# Modo Mock (para desarrollo sin API)
+# Si está en true, el login funcionará sin necesidad de la API
+USE_MOCK_MODE=true
 ```
 
 ## 🔧 Configuración de la URL de la API

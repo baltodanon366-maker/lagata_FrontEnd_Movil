@@ -647,8 +647,9 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
                   reservedSize: 20,
                   getTitlesWidget: (value, meta) {
                     final idx = value.toInt();
-                    if (idx < 0 || idx >= horasMostrar.length)
+                    if (idx < 0 || idx >= horasMostrar.length) {
                       return const SizedBox.shrink();
+                    }
                     return Text(
                       horasMostrar[idx].toString(),
                       style: TextStyle(

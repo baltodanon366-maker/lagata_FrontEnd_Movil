@@ -26,7 +26,7 @@ class _NewSalePageState extends ConsumerState<NewSalePage> {
   Cliente? _clienteSeleccionado;
   List<Cliente> _clientes = [];
   List<DetalleProducto> _detalleProductos = [];
-  List<CrearVentaDetalleRequest> _detalles = [];
+  final List<CrearVentaDetalleRequest> _detalles = [];
   String _metodoPago = 'Efectivo';
   bool _isLoading = false;
 

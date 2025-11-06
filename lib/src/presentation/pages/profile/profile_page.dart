@@ -114,7 +114,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                     onChanged: (value) {
                       // Lógica para cambiar notificaciones
                     },
-                    activeColor: DesignTokens.primaryColor,
+                    activeThumbColor: DesignTokens.primaryColor,
                   ),
                 ),
               ],

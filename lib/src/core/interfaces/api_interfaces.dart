@@ -4,6 +4,7 @@
 /// los servicios de API para facilitar la integración con el backend.
 /// 
 /// TODO: Implementar estas interfaces cuando la API esté lista
+library;
 
 import '../../domain/entities/user.dart';
 import '../../domain/entities/product.dart';

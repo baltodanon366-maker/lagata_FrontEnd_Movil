@@ -58,6 +58,24 @@ class AppConfig {
   // Cache Configuration
   static int get cacheExpirationDays => int.tryParse(dotenv.env['CACHE_EXPIRATION_DAYS'] ?? '7') ?? 7;
 
+  // Mock Mode Configuration (para desarrollo sin API)
+  // Si está en true, el login funcionará sin necesidad de la API
+  // FORZADO A true para desarrollo de UI sin backend
+  static bool get useMockMode {
+    try {
+      final envValue = dotenv.env['USE_MOCK_MODE']?.toLowerCase();
+      // Si está explícitamente en 'false', respetarlo, sino usar modo mock
+      if (envValue == 'false') {
+        return false;
+      }
+      // Por defecto, siempre usar modo mock para desarrollo
+      return true;
+    } catch (e) {
+      // Por defecto, si no hay conexión o hay error, usar modo mock
+      return true; // Modo mock activado por defecto
+    }
+  }
+
   // Notification Configuration
   static const String notificationChannelId = 'la_gata_channel';
   static const String notificationChannelName = 'La Gata Notifications';

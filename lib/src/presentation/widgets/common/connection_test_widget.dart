@@ -13,7 +13,7 @@ class ConnectionTestWidget extends StatefulWidget {
 class _ConnectionTestWidgetState extends State<ConnectionTestWidget> {
   bool _isTesting = false;
   String _testResult = '';
-  String _currentUrl = AppConfig.baseUrl;
+  final String _currentUrl = AppConfig.baseUrl;
 
   Future<void> _testConnection() async {
     setState(() {
@@ -26,7 +26,7 @@ class _ConnectionTestWidgetState extends State<ConnectionTestWidget> {
       dio.options.connectTimeout = const Duration(seconds: 10);
       dio.options.receiveTimeout = const Duration(seconds: 10);
 
-      print('🔍 [DEBUG] ConnectionTest: Probando ${_currentUrl}/api/Clientes');
+      print('🔍 [DEBUG] ConnectionTest: Probando $_currentUrl/api/Clientes');
       
       final response = await dio.get('$_currentUrl/api/Clientes');
       

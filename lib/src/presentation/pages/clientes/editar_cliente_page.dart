@@ -207,7 +207,7 @@ class _EditarClientePageState extends State<EditarClientePage> {
                         _activo = value;
                       });
                     },
-                    activeColor: DesignTokens.successColor,
+                    activeThumbColor: DesignTokens.successColor,
                   ),
                 ],
               ),

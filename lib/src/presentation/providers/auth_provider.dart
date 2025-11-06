@@ -53,10 +53,18 @@ class AuthNotifier extends StateNotifier<AuthState> {
     try {
       print('🔍 [DEBUG] AuthNotifier: Iniciando signIn para $email');
       
-      // Llamar al servicio real de autenticación
+      // Llamar al servicio de autenticación (que maneja mock mode internamente)
       final response = await _authService.login(email, password);
       
       print('🔍 [DEBUG] AuthNotifier: Respuesta recibida: $response');
+      
+      // Guardar tokens si están presentes (para modo mock también)
+      if (response['accessToken'] != null) {
+        _authService.setAccessToken(response['accessToken']);
+      }
+      if (response['refreshToken'] != null) {
+        _authService.setRefreshToken(response['refreshToken']);
+      }
       
       // Convertir la respuesta del backend a nuestro modelo de usuario
       final user = User(
@@ -79,6 +87,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     } catch (e) {
       print('❌ [DEBUG] AuthNotifier: Error en signIn: $e');
       state = state.copyWith(isLoading: false, error: e.toString());
+      rethrow; // Re-lanzar el error para que el UI pueda manejarlo
     }
   }
 

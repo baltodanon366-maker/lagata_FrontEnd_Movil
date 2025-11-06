@@ -26,7 +26,7 @@ class _NewPurchasePageState extends ConsumerState<NewPurchasePage> {
   Proveedor? _proveedorSeleccionado;
   List<Proveedor> _proveedores = [];
   List<DetalleProducto> _detalleProductos = [];
-  List<CrearCompraDetalleRequest> _detalles = [];
+  final List<CrearCompraDetalleRequest> _detalles = [];
   bool _isLoading = false;
 
   @override

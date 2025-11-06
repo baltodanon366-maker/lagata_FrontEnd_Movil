@@ -209,7 +209,7 @@ class _WarehousePageState extends ConsumerState<WarehousePage> {
                     
                     // Dropdown de Producto
                     DropdownButtonFormField<Producto>(
-                      value: _productoSeleccionado,
+                      initialValue: _productoSeleccionado,
                       decoration: InputDecoration(
                         labelText: 'Producto *',
                         border: OutlineInputBorder(
@@ -238,7 +238,7 @@ class _WarehousePageState extends ConsumerState<WarehousePage> {
                     
                     // Dropdown de Categoría
                     DropdownButtonFormField<Categoria>(
-                      value: _categoriaSeleccionada,
+                      initialValue: _categoriaSeleccionada,
                       decoration: InputDecoration(
                         labelText: 'Categoría *',
                         border: OutlineInputBorder(
@@ -267,7 +267,7 @@ class _WarehousePageState extends ConsumerState<WarehousePage> {
                     
                     // Dropdown de Marca
                     DropdownButtonFormField<Marca>(
-                      value: _marcaSeleccionada,
+                      initialValue: _marcaSeleccionada,
                       decoration: InputDecoration(
                         labelText: 'Marca *',
                         border: OutlineInputBorder(

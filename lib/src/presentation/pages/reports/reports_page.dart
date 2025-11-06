@@ -146,7 +146,7 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
                 Text(
                   date != null
                       ? '${date.day}/${date.month}/${date.year}'
-                      : 'Seleccionar fecha',
+                      : 'Select',
                   style: TextStyle(
                     color: date != null ? DesignTokens.textPrimaryColor : DesignTokens.textSecondaryColor,
                   ),

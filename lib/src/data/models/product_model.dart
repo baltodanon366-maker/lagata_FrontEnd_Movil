@@ -3,6 +3,7 @@ import '../../domain/entities/product.dart';
 
 /// Modelo de datos para Producto con serialización JSON
 class ProductModel extends BaseModel {
+  @override
   final String id;
   final String name;
   final String description;
@@ -14,7 +15,9 @@ class ProductModel extends BaseModel {
   final String? imageUrl;
   final String? barcode;
   final bool isActive;
+  @override
   final DateTime createdAt;
+  @override
   final DateTime? updatedAt;
   final double? costPrice;
   final double? profitMargin;
@@ -189,6 +192,7 @@ class ProductModel extends BaseModel {
   }
 
   /// Convierte el modelo a JSON
+  @override
   Map<String, dynamic> toJson() => toMap();
 
   @override
